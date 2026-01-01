@@ -1,13 +1,14 @@
 name: Static Type Checking
 
 on:
-  pull_request:
-  merge_group:
-  workflow_dispatch:
+  push:
+    branches: ["hardci300-*"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+permissions: {}
 
 env:
   TOX_COLORED: "yes"
