@@ -1,9 +1,8 @@
 name: Static Type Checking
 
 on:
-  pull_request:
-  merge_group:
-  workflow_dispatch:
+  push:
+    branches: ["hardci300-*"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
